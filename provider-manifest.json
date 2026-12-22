@@ -1,0 +1,71 @@
+{
+  "schema": "pixelmug.provider.v1",
+  "id": "example.counter",
+  "display_name": "Counter template",
+  "version": "0.3.0",
+  "data_classification": "public",
+  "output": {
+    "kind": "rgb888",
+    "width": 32,
+    "height": 16
+  },
+  "input_events": [
+    "counter.increment",
+    "counter.decrement",
+    "counter.reset",
+    "counter.color"
+  ],
+  "capabilities": [],
+  "default_enabled": false,
+  "description": "A small counter. Change it to make your own app.",
+  "category": "Template example",
+  "controls": [
+    {
+      "name": "counter.increment",
+      "label": "Add one",
+      "kind": "button",
+      "data": {
+        "step": 1
+      }
+    },
+    {
+      "name": "counter.decrement",
+      "label": "Subtract one",
+      "kind": "button",
+      "data": {
+        "step": 1
+      }
+    },
+    {
+      "name": "counter.reset",
+      "label": "Start over",
+      "kind": "button",
+      "data": {}
+    },
+    {
+      "name": "counter.color",
+      "label": "Number color",
+      "kind": "select",
+      "options": [
+        {
+          "label": "Yellow numbers",
+          "data": {
+            "color": "yellow"
+          }
+        },
+        {
+          "label": "Green numbers",
+          "data": {
+            "color": "green"
+          }
+        },
+        {
+          "label": "Purple numbers",
+          "data": {
+            "color": "purple"
+          }
+        }
+      ]
+    }
+  ]
+}
