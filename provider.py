@@ -8,7 +8,7 @@ MANIFEST = {
     "schema": "pixelmug.provider.v1",
     "id": "example.counter",
     "display_name": "Counter template",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "data_classification": "public",
     "output": {"kind": "rgb888", "width": 32, "height": 16},
     "input_events": ["counter.increment", "counter.decrement", "counter.reset", "counter.color"],

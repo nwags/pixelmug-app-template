@@ -63,7 +63,7 @@ An app can ask for the mug's tilt by putting `"motion"` in `capabilities`. While
 - Without `handle_motion`, the reading arrives in `handle_event` as `{"name": "motion", "data": {"x": …, "y": …, "z": …}}`.
 - `motion` cannot be the name of a control.
 - Asking for motion is part of the manifest, so adding it asks the owner to allow the app again.
-- Try it without a mug: the browser preview's arrow keys and PMC's **Tilt** pad send the same values. The `pixelmug-tilt` app is a complete example.
+- Try it without a mug: the browser preview's arrow keys and PMC's **Tilt** pad send the same values.
 
 ## How PMC runs your app
 
@@ -78,9 +78,8 @@ PMC starts the app with `launch_provider.py --pipe` and sends one JSON request p
 
 On Linux the app runs in a sandbox: read-only system files and app folder, one writable data folder (`PIXELMUG_DATA_DIR`, also its home), and no network unless it asked for `network`.
 
-## What an app can't do yet
+## Designing for different sessions
 
-- Use private, health or account information. `data_classification` is `public` or `synthetic` (made-up).
-- Play sounds, use the microphone or read the mug's motion sensor.
-- Run for more than ten minutes in one session. PMC can start a new one.
-- Read the owner's other files, or reach the internet without asking, when PMC runs it on Linux.
+Start with public or simulated data and a single tap. Motion is optional. Apps never need microphone access for voice controls. Keep personal data and private services out of this exercise.
+
+Allow for the app to close at any time. Older hosts or providers may stop after ten minutes. A capable host and SDK can negotiate the remaining mug time. See [compatibility](../COMPATIBILITY.md) for the limits.

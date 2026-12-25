@@ -92,6 +92,8 @@ class PreviewTests(unittest.TestCase):
         self.assertEqual(ask("GET", "/provider.py")[0], 404)
         self.assertEqual(ask("POST", "/frame", "{}")[0], 403)
         self.assertEqual(ask("POST", "/frame", "{}", **good, Host="other.example")[0], 403)
+        self.assertEqual(ask("POST", "/frame", "{}", **good, Origin="https://other.example")[0], 403)
+        self.assertEqual(ask("POST", "/frame", "{}", **good, Origin="http://127.0.0.1:%d" % port)[0], 200)
         self.assertEqual(ask("POST", "/press", "not json", **good)[0], 400)
         status, body = ask("POST", "/press", json.dumps(first_press(app.manifest)), **good)
         self.assertEqual((status, len(json.loads(body)["frame"]["content"]["pixels"])), (200, 512))
